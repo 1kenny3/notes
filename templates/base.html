@@ -1,0 +1,54 @@
+<<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Блок title объявляется строго ОДИН раз -->
+    <title>{% block title %}Мои Заметки{% endblock %}</title>
+    
+    <style>
+        body { 
+            font-family: sans-serif; 
+            margin: 40px; 
+            background: #f9f9f9; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        nav a {
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #0056b3 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Шапка сайта с навигацией по проекту -->
+        <header style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px;">
+            <h1 style="margin: 0; font-size: 1.8em;">📌 Менеджер заметок</h1>
+            <nav style="display: flex; gap: 20px; align-items: center;">
+                <a href="{% url 'note-list' %}" style="text-decoration: none; color: #333; font-weight: 500;">Главная</a>
+                <a href="{% url 'search-notes' %}" style="text-decoration: none; color: #007bff; font-weight: bold; display: flex; align-items: center; gap: 4px;">
+                    🔍 Поиск
+                </a>
+            </nav>
+        </header>
+        <hr style="border: 0; border-top: 1px solid #eee; margin-top: 5px; margin-bottom: 25px;">
+
+        <main>
+            <!-- Сюда будет подставляться контент из других шаблонов -->
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+</body>
+</html>

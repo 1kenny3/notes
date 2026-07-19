@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Создать заметку - Менеджер заметок{% endblock %}
+
+{% block content %}
+    <h2>Добавить новую заметку</h2>
+    
+    <form method="post">
+        <!-- Защита Django от подделки межсайтовых запросов (обязательно для всех POST-форм) -->
+        {% csrf_token %}
+        
+        <!-- Выводим поля модели в виде параграфов. Django сам сгенерирует input, textarea и checkbox -->
+        {{ form.as_p }}
+        
+        <button type="submit" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+            Сохранить заметку
+        </button>
+    </form>
+    
+    <br>
+    <a href="#">Вернуться к списку заметок</a>
+{% endblock %}

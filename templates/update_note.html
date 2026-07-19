@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать: {{ note.title }}{% endblock %}
+
+{% block content %}
+    <h2>Редактирование заметки</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Выводим форму с уже заполненными текущими данными заметки -->
+        {{ form.as_p }}
+        
+        <div style="margin-top: 20px; display: flex; gap: 15px; align-items: center;">
+            <button type="submit" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                Сохранить изменения
+            </button>
+            <a href="{% url 'note-detail' note.pk %}" style="color: #666; text-decoration: none;">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

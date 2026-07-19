@@ -1,0 +1,38 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+ENV/
+
+# Кэш Python и скомпилированные файлы
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# База данных SQLite (чтобы не затереть локальные заметки на гитхабе)
+*.sqlite3
+*.db
+
+# Файлы конфигурации среды (секреты, ключи Django)
+.env
+.env.*
+
+# Настройки статического анализатора Pyright / LSP
+pyrightconfig.json
+.pyright/
+
+# Специфичные файлы macOS (так как проект на Маке)
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Временные файлы Neovim / текстовых редакторов
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Папки статики и медиа, если они собираются локально
+/staticfiles/
+/media/
+pyproject.toml

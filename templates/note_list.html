@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Все заметки{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0; color: #333;">Все заметки</h2>
+        <a href="{% url 'create' %}" style="padding: 8px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; transition: background 0.2s;">
+            + Новая заметка
+        </a>
+    </div>
+
+    <div>
+        <!-- Используем object_list (дефолтное имя переменной в ListView) -->
+        {% for note in object_list %}
+            <div style="background: #fff; padding: 20px; margin-bottom: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.2s; {% if note.is_important %}border-left: 5px solid #ff4d4d;{% endif %}">
+                
+                <h3 style="margin-top: 0; margin-bottom: 10px;">
+                    <!-- Ссылка на детальный просмотр заметки -->
+                    <a href="{% url 'note-detail' note.pk %}" style="color: #007bff; text-decoration: none;">
+                        {{ note.title }}
+                    </a>
+                    
+                    {% if note.is_important %}
+                        <span style="font-size: 0.6em; background: #ff4d4d; color: white; padding: 2px 6px; border-radius: 4px; margin-left: 10px; vertical-align: middle;">
+                            Важно
+                        </span>
+                    {% endif %}
+                </h3>
+                
+                <!-- Ограничиваем вывод текста на главной (если он слишком длинный) -->
+                <p style="color: #444; line-height: 1.5; margin-bottom: 15px;">
+                    {{ note.text|truncatewords:30 }}
+                </p>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <small style="color: #777;">Добавлено: {{ note.created_at|date:"d.m.Y" }}</small>
+                    <a href="{% url 'note-detail' note.pk %}" style="font-size: 0.9em; color: #555; text-decoration: none;">
+                        Читать далее →
+                    </a>
+                </div>
+                
+            </div>
+        {% empty %}
+            <div style="text-align: center; padding: 40px; background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <p style="color: #666; font-size: 1.1em; margin-bottom: 15px;">У вас пока нет ни одной заметки.</p>
+                <a href="{% url 'create' %}" style="color: #28a745; font-weight: bold;">Создайте свою первую заметку прямо сейчас!</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
